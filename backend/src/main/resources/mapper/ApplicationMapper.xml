@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovframework.eum.application.mapper.ApplicationMapper">
+
+    <insert id="insert" parameterType="egovframework.eum.application.domain.Application"
+            useGeneratedKeys="true" keyProperty="applicationId">
+        INSERT INTO application
+            (program_id, applicant_id, biz_no, biz_name, owner_name, industry_code,
+             region_code, request_amount, account_no, status, assignee_id, created_at, updated_at)
+        VALUES
+            (#{programId}, #{applicantId}, #{bizNo}, #{bizName}, #{ownerName}, #{industryCode},
+             #{regionCode}, #{requestAmount}, #{accountNo}, #{status}, #{assigneeId},
+             CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="findMyList" resultType="egovframework.eum.application.dto.ApplicationSummary">
+        SELECT a.application_id, a.program_id, p.program_name, p.program_type,
+               a.biz_name, a.owner_name, a.industry_code, a.region_code,
+               a.request_amount, a.status, a.created_at
+        FROM application a
+        JOIN support_program p ON p.program_id = a.program_id
+        WHERE a.applicant_id = #{applicantId}
+        ORDER BY a.created_at DESC
+    </select>
+
+    <!-- 심사자 접수 목록: 필터 + 서버 페이징 + 정렬 -->
+    <sql id="searchWhere">
+        <where>
+            <if test="c.status != null and c.status != ''">AND a.status = #{c.status}</if>
+            <if test="c.programType != null and c.programType != ''">AND p.program_type = #{c.programType}</if>
+            <if test="c.regionCode != null and c.regionCode != ''">AND a.region_code = #{c.regionCode}</if>
+            <if test="c.keyword != null and c.keyword != ''">
+                AND (a.biz_name LIKE '%' || #{c.keyword} || '%'
+                     OR a.owner_name LIKE '%' || #{c.keyword} || '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="search" resultType="egovframework.eum.application.dto.ApplicationSummary">
+        SELECT a.application_id, a.program_id, p.program_name, p.program_type,
+               a.biz_name, a.owner_name, a.industry_code, a.region_code,
+               a.request_amount, a.status, a.created_at
+        FROM application a
+        JOIN support_program p ON p.program_id = a.program_id
+        <include refid="searchWhere"/>
+        ORDER BY a.${c.safeSortColumn} ${c.safeDirection}
+        LIMIT #{c.size} OFFSET #{c.offset}
+    </select>
+
+    <select id="countSearch" resultType="long">
+        SELECT COUNT(*)
+        FROM application a
+        JOIN support_program p ON p.program_id = a.program_id
+        <include refid="searchWhere"/>
+    </select>
+
+    <select id="findDetail" resultType="egovframework.eum.application.dto.ApplicationDetail">
+        SELECT a.application_id, a.program_id, p.program_name, p.program_type,
+               a.biz_no, a.biz_name, a.owner_name, a.industry_code, a.region_code,
+               a.request_amount, a.account_no, a.status, a.assignee_id, a.reject_reason,
+               a.created_at, a.updated_at
+        FROM application a
+        JOIN support_program p ON p.program_id = a.program_id
+        WHERE a.application_id = #{applicationId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE application
+        SET status = #{status},
+            <if test="assigneeId != null">assignee_id = #{assigneeId},</if>
+            reject_reason = #{rejectReason},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE application_id = #{applicationId}
+    </update>
+
+    <insert id="insertHistory" parameterType="egovframework.eum.application.domain.ApplicationHistory">
+        INSERT INTO application_history (application_id, from_status, to_status, actor_id, comment, created_at)
+        VALUES (#{applicationId}, #{fromStatus}, #{toStatus}, #{actorId}, #{comment}, CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="findHistories" resultType="egovframework.eum.application.domain.ApplicationHistory">
+        SELECT history_id, application_id, from_status, to_status, actor_id, comment, created_at
+        FROM application_history
+        WHERE application_id = #{applicationId}
+        ORDER BY created_at ASC, history_id ASC
+    </select>
+
+    <select id="statsByStatus" resultType="egovframework.eum.application.dto.StatusCount">
+        SELECT a.status AS status, COUNT(*) AS count
+        FROM application a
+        <where>
+            <if test="assigneeId != null">AND a.assignee_id = #{assigneeId}</if>
+        </where>
+        GROUP BY a.status
+    </select>
+
+    <select id="countDuplicate" resultType="long">
+        SELECT COUNT(*)
+        FROM application
+        WHERE program_id = #{programId}
+          AND biz_no = #{bizNo}
+          AND status NOT IN ('REJECTED')
+    </select>
+
+</mapper>

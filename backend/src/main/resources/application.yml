@@ -1,0 +1,53 @@
+# 이음 백엔드 설정
+# 기본 프로파일은 H2 인메모리로, 외부 DB 없이 단독 기동된다(망분리·로컬 검증).
+# 운영은 spring.profiles=prod 등으로 datasource를 교체한다.
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: eum-backend
+  datasource:
+    url: jdbc:h2:mem:eum;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# MyBatis
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: egovframework.eum
+  configuration:
+    map-underscore-to-camel-case: true
+
+# JWT (이음 자체 발급). 운영에서는 환경변수 EUM_JWT_SECRET로 주입한다.
+eum:
+  jwt:
+    secret: ${EUM_JWT_SECRET:eum-dev-secret-key-please-change-in-production-0123456789abcdef}
+    access-token-validity-seconds: 1800      # 30분
+    refresh-token-validity-seconds: 1209600   # 14일
+  # 프론트 출처. 분리형 SPA의 CORS 허용 대상.
+  cors:
+    allowed-origins: http://localhost:5173
+
+# 파일 업로드 저장 경로(로컬). 망분리에서는 NAS·전용 스토리지로 교체.
+  file:
+    upload-dir: ${EUM_FILE_DIR:./var/eum-files}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    egovframework.eum: DEBUG

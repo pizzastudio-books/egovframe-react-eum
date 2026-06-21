@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovframework.eum.program.mapper.ProgramMapper">
+
+    <select id="findAll" resultType="egovframework.eum.program.domain.SupportProgram">
+        SELECT program_id, program_name, program_type, region_code, support_limit,
+               apply_start, apply_end, status, description
+        FROM support_program
+        <where>
+            <if test="programType != null and programType != ''">AND program_type = #{programType}</if>
+        </where>
+        ORDER BY apply_end ASC
+    </select>
+
+    <select id="findById" resultType="egovframework.eum.program.domain.SupportProgram">
+        SELECT program_id, program_name, program_type, region_code, support_limit,
+               apply_start, apply_end, status, description
+        FROM support_program
+        WHERE program_id = #{programId}
+    </select>
+
+</mapper>

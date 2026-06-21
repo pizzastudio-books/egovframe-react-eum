@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovframework.eum.user.mapper.UserMapper">
+
+    <select id="findByUsername" resultType="egovframework.eum.user.domain.User">
+        SELECT user_id, username, password, name, role, biz_no, dept_name
+        FROM eum_user
+        WHERE username = #{username}
+    </select>
+
+    <select id="findById" resultType="egovframework.eum.user.domain.User">
+        SELECT user_id, username, password, name, role, biz_no, dept_name
+        FROM eum_user
+        WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="egovframework.eum.user.domain.User">
+        INSERT INTO eum_user (user_id, username, password, name, role, biz_no, dept_name)
+        VALUES (#{userId}, #{username}, #{password}, #{name}, #{role}, #{bizNo}, #{deptName})
+    </insert>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM eum_user
+    </select>
+
+</mapper>
