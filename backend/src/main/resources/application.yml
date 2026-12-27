@@ -5,7 +5,7 @@
 server:
   port: 8080
   tomcat:
-    max-swallow-size: 20MB   # 업로드를 거부한 뒤 톰캣이 마저 읽는 본문의 최대 크기. 이보다 큰 요청은 연결을 끊는다
+    max-swallow-size: 20MB   # 업로드를 거부한 뒤 톰캣이 마저 읽는 본문의 최대 크기. 남은 본문이 이 한도를 넘으면 연결을 끊는다
 
 spring:
   application:

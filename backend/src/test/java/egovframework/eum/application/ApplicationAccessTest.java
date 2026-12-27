@@ -47,14 +47,13 @@ class ApplicationAccessTest {
     @DisplayName("신청자는 본인 신청의 첨부파일에만 접근한다")
     void applicantAccessesOwnFilesOnly() throws Exception {
         read("kim", "/api/v1/applications/3/files").andExpect(status().isForbidden());
-        read("kim", "/api/v1/files/2/download").andExpect(status().isForbidden());
+        upload("kim", 3).andExpect(status().isForbidden());
 
-        MockMultipartFile file = new MockMultipartFile(
-                "file", "license.pdf", "application/pdf", "%PDF-1.4".getBytes());
-        mvc.perform(multipart("/api/v1/applications/3/files").file(file)
-                        .param("docType", "BIZ_LICENSE")
-                        .header(HttpHeaders.AUTHORIZATION, bearer("kim")))
-                .andExpect(status().isForbidden());
+        String uploaded = upload("lee", 3).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        int fileId = JsonPath.read(uploaded, "$.data.fileId");
+        read("lee", "/api/v1/files/" + fileId + "/download").andExpect(status().isOk());
+        read("kim", "/api/v1/files/" + fileId + "/download").andExpect(status().isForbidden());
     }
 
     @Test
@@ -73,15 +72,31 @@ class ApplicationAccessTest {
     }
 
     @Test
+    @DisplayName("보완요청에는 500자 이내의 사유가 필요하다")
+    void supplementRequestNeedsReason() throws Exception {
+        transition("park", 2, "REQUEST_SUPPLEMENT", "  ").andExpect(status().isBadRequest());
+        transition("park", 2, "REQUEST_SUPPLEMENT", "가".repeat(501)).andExpect(status().isBadRequest());
+        transition("park", 2, "REQUEST_SUPPLEMENT", "가".repeat(500)).andExpect(status().isOk());
+    }
+
+    @Test
     @DisplayName("반려에는 500자 이내의 사유가 필요하다")
     void rejectNeedsReason() throws Exception {
         transition("park", 2, "REJECT", "  ").andExpect(status().isBadRequest());
         transition("park", 2, "REJECT", "가".repeat(501)).andExpect(status().isBadRequest());
-        transition("park", 2, "REJECT", "증빙서류 미비").andExpect(status().isOk());
+        transition("park", 2, "REJECT", "가".repeat(500)).andExpect(status().isOk());
     }
 
     private ResultActions read(String username, String path) throws Exception {
         return mvc.perform(get(path).header(HttpHeaders.AUTHORIZATION, bearer(username)));
+    }
+
+    private ResultActions upload(String username, long applicationId) throws Exception {
+        MockMultipartFile file = new MockMultipartFile(
+                "file", "license.pdf", "application/pdf", "%PDF-1.4".getBytes());
+        return mvc.perform(multipart("/api/v1/applications/{id}/files", applicationId).file(file)
+                .param("docType", "BIZ_LICENSE")
+                .header(HttpHeaders.AUTHORIZATION, bearer(username)));
     }
 
     private ResultActions transition(String username, long applicationId, String action, String comment)
