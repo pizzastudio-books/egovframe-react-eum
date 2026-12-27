@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * 시드 초기화. data.sql이 채우지 못하는 두 가지를 채운다.
- *   1) 사용자 — 비밀번호를 BCrypt로 암호화해 넣어야 하므로 코드에서 처리한다.
- *   2) 대량 신청 더미 — 그리드 페이징(9장) 시연을 위해 수백 건을 생성한다.
+ *   1) 사용자: 비밀번호를 BCrypt로 암호화해 넣어야 하므로 코드에서 처리한다.
+ *   2) 대량 신청 더미: 그리드 페이징 시연을 위해 300건과 심사 이력을 생성한다.
  * 이미 사용자가 있으면(재기동) 건너뛴다.
  */
 @Component
@@ -36,9 +36,10 @@ public class DataInitializer implements CommandLineRunner {
         }
         seedUsers();
         seedBulkApplications();
+        seedBulkHistories();
     }
 
-    /** 신청자 2명·심사자 1명·관리자 1명. 비밀번호는 모두 'Password1!'. */
+    /** 신청자 2명, 심사자 1명, 관리자 1명. 비밀번호는 모두 'Password1!'. */
     private void seedUsers() {
         String pw = passwordEncoder.encode("Password1!");
         List<User> users = List.of(
@@ -84,5 +85,23 @@ public class DataInitializer implements CommandLineRunner {
                     programId, applicantId, "999-99-" + String.format("%05d", i), bizName, "대표" + i,
                     industry, region, amount, "100-200-" + String.format("%06d", i), status, 3L, created);
         }
+    }
+
+    /** 더미 신청의 현재 상태에 맞춰 심사 이력을 추가한다. 이력이 없으면 상세 화면에 접수 안내가 표시된다. */
+    private void seedBulkHistories() {
+        addHistory("RECEIVED", "UNDER_REVIEW", 3L, "서류 검토 시작", 1,
+                "'UNDER_REVIEW','SUPPLEMENT_REQUESTED','APPROVED','GRANTED'");
+        addHistory("UNDER_REVIEW", "SUPPLEMENT_REQUESTED", 3L, "매출 증빙을 추가로 제출해 주세요.", 2,
+                "'SUPPLEMENT_REQUESTED'");
+        addHistory("UNDER_REVIEW", "APPROVED", 3L, "요건 충족 확인", 3, "'APPROVED','GRANTED'");
+        addHistory("APPROVED", "GRANTED", 4L, "교부 완료", 4, "'GRANTED'");
+    }
+
+    private void addHistory(String from, String to, Long actorId, String comment, int hours, String statuses) {
+        jdbcTemplate.update(
+                "INSERT INTO application_history (application_id, from_status, to_status, actor_id, comment, created_at) "
+                        + "SELECT application_id, ?, ?, ?, ?, DATEADD(HOUR, ?, created_at) FROM application "
+                        + "WHERE biz_no LIKE '999-99-%' AND status IN (" + statuses + ") ORDER BY application_id",
+                from, to, actorId, comment, hours);
     }
 }

@@ -6,7 +6,7 @@ package egovframework.eum.auth.dto;
  * @param accessToken JWT 액세스 토큰
  * @param userId      사용자 PK
  * @param name        표시 이름
- * @param role        역할(APPLICANT/REVIEWER/MANAGER) — 프론트 권한별 메뉴 분기에 쓴다
+ * @param role        역할(APPLICANT/REVIEWER/MANAGER): 프론트 권한별 메뉴 분기에 쓴다
  */
 public record TokenResponse(String accessToken, Long userId, String name, String role) {
 }

@@ -6,8 +6,8 @@ import { useCommonCodes } from '@/hooks/useCommonCodes';
 import StatusBadge from '@/components/StatusBadge';
 import { formatMoney, formatDate } from '@/lib/format';
 
-// 접수 목록 그리드(9장). 서버 페이징·정렬·필터. TanStack Table로 컬럼을 정의하고,
-// 페이징·정렬은 서버에 맡긴다(manual). 검색 조건은 한 객체로 관리한다.
+// 접수 목록 그리드. 서버 페이징, 정렬, 필터를 사용한다. TanStack Table로 컬럼을 정의하고,
+// 페이징, 정렬은 서버에 맡긴다(manual). 검색 조건은 한 객체로 관리한다.
 const col = createColumnHelper();
 
 export default function ReviewListPage() {
@@ -17,7 +17,7 @@ export default function ReviewListPage() {
   });
   const { data: statusCodes } = useCommonCodes('APP_STATUS');
   const { data: typeCodes } = useCommonCodes('PROGRAM_TYPE');
-  const { data, isLoading } = useApplicationSearch(condition);
+  const { data, isLoading, isError } = useApplicationSearch(condition);
 
   const rows = data?.data ?? [];
   const totalElements = data?.totalElements ?? 0;
@@ -99,7 +99,11 @@ export default function ReviewListPage() {
           {isLoading ? (
             <tr><td colSpan={columns.length} style={{ padding: 24, textAlign: 'center' }}>불러오는 중…</td></tr>
           ) : rows.length === 0 ? (
-            <tr><td colSpan={columns.length} style={{ padding: 24, textAlign: 'center' }}>조건에 맞는 신청이 없습니다.</td></tr>
+            <tr>
+              <td colSpan={columns.length} style={{ padding: 24, textAlign: 'center' }}>
+                {isError ? '접수 목록을 불러오지 못했습니다.' : '조건에 맞는 신청이 없습니다.'}
+              </td>
+            </tr>
           ) : (
             table.getRowModel().rows.map((row) => (
               <tr

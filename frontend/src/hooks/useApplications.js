@@ -8,7 +8,7 @@ import {
   transitionApplication,
 } from '@/api/applications';
 
-// 신청·심사 서버 상태 훅(7·9·12장).
+// 신청, 심사 서버 상태 훅
 
 export function useMyApplications() {
   return useQuery({ queryKey: ['applications', 'my'], queryFn: fetchMyApplications });
@@ -42,7 +42,7 @@ export function useCreateApplication() {
   });
 }
 
-// 상태 전이 성공 시 목록·상세·KPI를 한 번에 무효화 → 화면이 동시에 갱신된다(12장 절정).
+// 상태 전이에 성공하면 목록, 상세, KPI 캐시를 무효화해 화면을 갱신한다.
 export function useTransition(applicationId) {
   const qc = useQueryClient();
   return useMutation({

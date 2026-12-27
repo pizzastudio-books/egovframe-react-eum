@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import styles from './Layout.module.css';
 
-// 공통 레이아웃(4장). 헤더 + 좌측 메뉴 + 본문. 메뉴는 역할에 따라 달라진다(8장).
+// 공통 레이아웃. 헤더, 좌측 메뉴, 본문으로 구성한다. 메뉴는 역할에 따라 달라진다.
 const MENU = {
   APPLICANT: [
     { to: '/programs', label: '지원사업 안내' },

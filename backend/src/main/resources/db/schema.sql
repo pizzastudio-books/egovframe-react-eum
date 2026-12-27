@@ -1,5 +1,5 @@
--- 이음 스키마 (H2, MySQL 모드). 단독 기동·검증용.
--- 운영 DB(예: PostgreSQL·MariaDB)에서는 타입만 맞춰 이식한다.
+-- 이음 스키마 (H2, MySQL 모드). 단독 기동, 검증용.
+-- 운영 DB(예: PostgreSQL, MariaDB)에서는 타입만 맞춰 이식한다.
 
 DROP TABLE IF EXISTS application_history;
 DROP TABLE IF EXISTS attach_file;
@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS support_program;
 DROP TABLE IF EXISTS common_code;
 DROP TABLE IF EXISTS eum_user;
 
--- 사용자 (신청자·심사자·관리자)
+-- 사용자 (신청자, 심사자, 관리자)
 CREATE TABLE eum_user (
     user_id      BIGINT AUTO_INCREMENT PRIMARY KEY,
     username     VARCHAR(50)  NOT NULL UNIQUE,
@@ -75,7 +75,7 @@ CREATE TABLE attach_file (
     created_at     TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
 );
 
--- 공통코드 (사업유형·신청상태·행정구역·반려사유·업종). 행정구역은 parent_code로 시도→시군구 계층.
+-- 공통코드 (사업유형, 신청상태, 행정구역, 반려사유, 업종). 행정구역은 parent_code로 시도→시군구 계층.
 CREATE TABLE common_code (
     code_group  VARCHAR(30) NOT NULL,
     code        VARCHAR(20) NOT NULL,

@@ -6,8 +6,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 /**
- * 지원금 신청 요청. 프론트의 React Hook Form + Zod 스키마와 1:1로 맞물린다(10장).
- * 형식 검증(@Pattern·@NotBlank)은 여기서, 한도 초과·중복 수급 같은 업무 검증은 서비스에서 한다.
+ * 지원금 신청 요청. 프론트의 React Hook Form + Zod 스키마와 필드가 같다.
+ * 형식 검증(@Pattern, @NotBlank)은 DTO에서, 한도 초과나 중복 수급 같은 업무 검증은 서비스에서 처리한다.
  */
 public record ApplicationCreateRequest(
 

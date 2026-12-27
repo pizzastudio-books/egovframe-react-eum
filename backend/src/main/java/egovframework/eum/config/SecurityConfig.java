@@ -22,7 +22,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * 보안 설정. 공식 simple-backend처럼 STATELESS + JWT로 구성한다(8장).
+ * 보안 설정. 공식 simple-backend처럼 STATELESS + JWT로 구성한다.
  * 신형 SecurityFilterChain 방식을 쓴다(구형 WebSecurityConfigurerAdapter 아님).
  */
 @Configuration
@@ -44,7 +44,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable())   // STATELESS + 토큰 방식이라 CSRF 비활성(8장에서 트레이드오프 설명)
+            .csrf(csrf -> csrf.disable())   // STATELESS + 토큰 방식이라 CSRF 비활성
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(e -> e.authenticationEntryPoint(entryPoint))

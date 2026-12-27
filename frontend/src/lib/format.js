@@ -18,7 +18,7 @@ export function formatDate(value) {
   });
 }
 
-// 신청 상태별 색(배지·타임라인). 색만으로 구분하지 않도록 항상 라벨 텍스트를 함께 쓴다(13장 접근성).
+// 신청 상태별 색(배지, 타임라인). 색만으로 구분하지 않도록 라벨 텍스트를 함께 표시한다.
 export const STATUS_COLORS = {
   RECEIVED: '#4b5563',
   UNDER_REVIEW: '#2563eb',

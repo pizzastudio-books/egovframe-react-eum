@@ -7,8 +7,8 @@ import FileUpload from '@/components/FileUpload';
 import { useAuthStore } from '@/store/authStore';
 import { formatMoney, formatDate } from '@/lib/format';
 
-// 신청 상세(10·12장). 신청자는 진행 타임라인을, 심사자는 가능한 처리 버튼을 본다.
-// 처리 한 건이 목록·상세·KPI를 한 번에 갱신한다(useTransition의 invalidate).
+// 신청 상세. 신청자에게는 진행 타임라인을, 심사자에게는 가능한 처리 버튼을 함께 표시한다.
+// 처리가 끝나면 목록, 상세, KPI를 다시 조회한다(useTransition의 invalidate).
 const ACTION_LABEL = {
   START_REVIEW: '서류검토 시작',
   REQUEST_SUPPLEMENT: '보완요청',
@@ -27,6 +27,7 @@ export default function ApplicationDetailPage() {
   const role = useAuthStore((s) => s.user?.role);
   const [comment, setComment] = useState('');
   const [actionError, setActionError] = useState('');
+  const [fileError, setFileError] = useState('');
 
   if (isLoading) return <p>불러오는 중…</p>;
   if (isError || !data) return <p role="alert">신청 정보를 불러오지 못했습니다.</p>;
@@ -42,6 +43,15 @@ export default function ApplicationDetailPage() {
       setComment('');
     } catch (err) {
       setActionError(err.message);
+    }
+  };
+
+  const download = async (file) => {
+    setFileError('');
+    try {
+      await downloadFile(file.fileId, file.origName);
+    } catch (err) {
+      setFileError(err.message);
     }
   };
 
@@ -69,13 +79,14 @@ export default function ApplicationDetailPage() {
           {data.files.map((f) => (
             <li key={f.fileId}>
               {f.origName}{' '}
-              <button type="button" onClick={() => downloadFile(f.fileId, f.origName)} style={linkBtn}>
+              <button type="button" onClick={() => download(f)} style={linkBtn}>
                 내려받기
               </button>
             </li>
           ))}
         </ul>
       )}
+      {fileError && <p role="alert" style={{ color: '#dc2626', fontSize: 13 }}>{fileError}</p>}
       {role === 'APPLICANT' && <FileUpload applicationId={Number(applicationId)} />}
 
       <h2 style={h2}>진행 상황</h2>

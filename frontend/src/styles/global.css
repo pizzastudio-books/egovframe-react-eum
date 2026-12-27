@@ -1,17 +1,17 @@
 /*
- * 이음 디자인 토큰 — IBM Carbon(White 테마)에서 가져온 색·간격·포커스.
+ * 이음 디자인 토큰: IBM Carbon(White 테마)에서 가져온 색, 간격, 포커스.
  * 무거운 @carbon/react 라이브러리 대신 토큰만 일반 CSS 변수로 가져와, 베이스라인(일반 CSS)을 지킨다.
- * 색 대비는 Carbon이 WCAG 기준으로 검증한 값이라 KWCAG 2.2와 충돌이 적다(13장).
+ * 색 대비는 Carbon이 WCAG 기준으로 검증한 값이다.
  */
 :root {
   /* 색 토큰(Carbon) */
-  --eum-interactive: #0f62fe; /* Blue 60 — 강조·링크·포커스 */
-  --eum-text: #161616;        /* Gray 100 — 본문 */
-  --eum-text-secondary: #525252; /* Gray 70 — 보조 */
-  --eum-bg: #f4f4f4;          /* Gray 10 — 캔버스 */
-  --eum-layer: #ffffff;       /* White — 카드·표 */
-  --eum-border: #e0e0e0;      /* Gray 20 — 경계 */
-  --eum-shell: #161616;       /* Gray 100 — 상단 UI 셸 */
+  --eum-interactive: #0f62fe; /* Blue 60: 강조, 링크, 포커스 */
+  --eum-text: #161616;        /* Gray 100: 본문 */
+  --eum-text-secondary: #525252; /* Gray 70: 보조 */
+  --eum-bg: #f4f4f4;          /* Gray 10: 캔버스 */
+  --eum-layer: #ffffff;       /* White: 카드, 표 */
+  --eum-border: #e0e0e0;      /* Gray 20: 경계 */
+  --eum-shell: #161616;       /* Gray 100: 상단 UI 셸 */
   --eum-error: #da1e28;       /* Red 60 */
   /* 간격 8px 그리드 */
   --eum-sp-2: 8px;
@@ -37,7 +37,7 @@ h1 {
   font-size: 22px;
 }
 
-/* 폼 기본 — Carbon은 날카로운 모서리(반경 0)를 쓴다. 포커스는 또렷하게(13장 접근성) */
+/* 폼 기본: Carbon처럼 모서리 반경은 0으로 두고 포커스 테두리를 표시한다. */
 input,
 select,
 textarea {
@@ -66,7 +66,7 @@ table td {
   text-align: left;
 }
 
-/* 잘못된 입력은 색만이 아니라 테두리로도 표시 */
+/* 오류가 있는 입력칸의 테두리 색 변경 */
 [aria-invalid='true'] {
   border-color: var(--eum-error);
 }

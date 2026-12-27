@@ -19,7 +19,7 @@ function HomeRedirect() {
   return <Navigate to="/login" replace />;
 }
 
-// 라우팅(5장). 공통 레이아웃 아래에 화면을 끼우고, 보호 라우트로 인증·권한을 가린다.
+// 라우팅. 공통 레이아웃 아래에 화면을 배치하고, 보호 라우트로 인증과 권한을 확인한다.
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   {

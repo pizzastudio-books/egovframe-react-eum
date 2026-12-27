@@ -5,11 +5,11 @@ import { fetchPrograms } from '@/api/programs';
 import { useCommonCodes } from '@/hooks/useCommonCodes';
 import { formatMoney, formatDate } from '@/lib/format';
 
-// 지원사업 안내(5·6장). 사업유형 필터 + 카드 목록. 카드에서 신청 화면으로 이동한다.
+// 지원사업 안내. 사업유형 필터와 카드 목록을 표시하고, 카드에서 신청 화면으로 이동한다.
 export default function ProgramListPage() {
   const [type, setType] = useState('');
   const { data: types } = useCommonCodes('PROGRAM_TYPE');
-  const { data: programs, isLoading } = useQuery({
+  const { data: programs, isLoading, isError } = useQuery({
     queryKey: ['programs', type],
     queryFn: () => fetchPrograms(type || undefined),
   });
@@ -28,6 +28,7 @@ export default function ProgramListPage() {
       </div>
 
       {isLoading && <p>불러오는 중…</p>}
+      {isError && <p role="alert">지원사업을 불러오지 못했습니다.</p>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
         {programs?.map((p) => (
           <article key={p.programId} style={cardStyle}>

@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- * 상태 전이 액션. 워크플로의 간선(edge)이다. 각 액션은 "어느 상태에서 어느 상태로,
- * 누가" 가능한지를 못박는다. 서비스는 이 표만 보고 전이 가능 여부를 판정한다(12장의 심장).
+ * 상태 전이 액션. 각 액션에 "어느 상태에서 어느 상태로,
+ * 누가" 전이할 수 있는지 정의한다. 서비스는 이 정의로 전이 가능 여부를 확인한다.
  */
 public enum ApplicationAction {
 

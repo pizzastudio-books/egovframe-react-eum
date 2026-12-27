@@ -1,7 +1,7 @@
 package egovframework.eum.application.domain;
 
 /**
- * 신청 상태. 워크플로의 노드다.
+ * 신청 상태.
  * 접수 → 서류검토 → (보완요청 ↔ 보완제출) → 승인/반려 → 교부완료.
  */
 public enum ApplicationStatus {

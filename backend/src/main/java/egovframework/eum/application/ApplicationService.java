@@ -19,19 +19,25 @@ import egovframework.eum.program.mapper.ProgramMapper;
 import egovframework.eum.security.LoginUser;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 신청·심사 업무 로직. 신청 생성 시 한도·중복 검증을, 상태 전이 시 워크플로 규칙과 권한을 강제한다.
- * 12장의 상태머신이 이 클래스에 산다.
+ * 신청, 심사 업무 로직. 신청 생성 시 한도, 중복 검증을, 상태 전이 시 워크플로 규칙과 권한을 강제한다.
+ * 상태 전이 규칙은 ApplicationAction에 정의한다.
  */
 @Service
 public class ApplicationService {
+
+    /** 처리 사유가 필요한 액션 */
+    private static final Set<ApplicationAction> NEEDS_COMMENT =
+            EnumSet.of(ApplicationAction.REQUEST_SUPPLEMENT, ApplicationAction.REJECT);
 
     private final ApplicationMapper applicationMapper;
     private final ProgramMapper programMapper;
@@ -44,7 +50,7 @@ public class ApplicationService {
         this.fileMapper = fileMapper;
     }
 
-    /** 신청 생성. 형식 검증은 DTO(@Valid)에서, 한도·중복 같은 업무 검증은 여기서 한다. */
+    /** 신청 생성. 형식 검증은 DTO(@Valid)에서, 한도와 중복 같은 업무 검증은 서비스에서 처리한다. */
     @Transactional
     public Long create(LoginUser applicant, ApplicationCreateRequest req) {
         SupportProgram program = programMapper.findById(req.programId());
@@ -88,12 +94,13 @@ public class ApplicationService {
         return applicationMapper.countSearch(condition);
     }
 
-    /** 상세 조회. 권한을 검사하고, 이력·파일·가능한 액션을 합쳐 돌려준다. */
+    /** 상세 조회. 신청자의 본인 신청 여부를 확인하고 이력, 파일, 가능한 액션을 함께 반환한다. */
     public ApplicationDetail getDetail(LoginUser user, Long applicationId) {
         ApplicationDetail detail = applicationMapper.findDetail(applicationId);
         if (detail == null) {
             throw new BusinessException(ErrorCode.APPLICATION_NOT_FOUND);
         }
+        checkOwner(user, detail);
         detail.setStatusLabel(labelOf(detail.getStatus()));
         detail.setHistories(applicationMapper.findHistories(applicationId));
         detail.setFiles(fileMapper.findByApplication(applicationId));
@@ -101,7 +108,7 @@ public class ApplicationService {
         return detail;
     }
 
-    /** 상태 전이(워크플로의 심장). 액션 표로 가능 여부와 권한을 판정한다. */
+    /** 상태 전이. 액션 표로 가능 여부와 권한을 확인한다. */
     @Transactional
     public void transition(LoginUser actor, Long applicationId, TransitionRequest req) {
         ApplicationDetail current = applicationMapper.findDetail(applicationId);
@@ -122,7 +129,13 @@ public class ApplicationService {
                     "'" + action.getLabel() + "'은(는) 권한이 없습니다.");
         }
 
-        // 3) 반영 — START_REVIEW는 심사자를 배정한다. REJECT는 반려 사유를 남긴다.
+        // 신청자는 본인 신청만 처리한다. 보완요청과 반려에는 사유가 필요하다.
+        checkOwner(actor, current);
+        if (NEEDS_COMMENT.contains(action) && (req.comment() == null || req.comment().isBlank())) {
+            throw new BusinessException(ErrorCode.INVALID_INPUT, "처리 사유를 입력해 주세요.", "comment");
+        }
+
+        // 3) 반영: START_REVIEW는 심사자를 배정한다. REJECT는 반려 사유를 남긴다.
         Long assigneeId = action == ApplicationAction.START_REVIEW ? actor.userId() : current.getAssigneeId();
         String rejectReason = action == ApplicationAction.REJECT ? req.comment() : current.getRejectReason();
         applicationMapper.updateStatus(applicationId, action.getTo().name(), assigneeId, rejectReason);
@@ -134,6 +147,15 @@ public class ApplicationService {
         history.setActorId(actor.userId());
         history.setComment(req.comment());
         applicationMapper.insertHistory(history);
+    }
+
+    /** 첨부파일 API에서 사용하는 접근 권한 확인. 신청자는 본인 신청에만 접근한다. */
+    public void checkAccess(LoginUser user, Long applicationId) {
+        ApplicationDetail detail = applicationMapper.findDetail(applicationId);
+        if (detail == null) {
+            throw new BusinessException(ErrorCode.APPLICATION_NOT_FOUND);
+        }
+        checkOwner(user, detail);
     }
 
     /** 상태별 건수(KPI). 모든 상태를 0으로 채운 뒤 실제 값을 덮어, 화면이 빈 칸 없이 그리게 한다. */
@@ -152,13 +174,20 @@ public class ApplicationService {
         return result;
     }
 
-    /** 현재 상태·역할에서 가능한 액션 이름 목록(프론트 버튼 활성화용). */
+    /** 현재 상태와 역할에서 가능한 액션 이름 목록(프론트 버튼 활성화용). */
     private List<String> availableActions(String role, String status) {
         return Arrays.stream(ApplicationAction.values())
                 .filter(a -> a.getFrom().name().equals(status))
                 .filter(a -> a.getRequiredRole().equals(role))
                 .map(Enum::name)
                 .toList();
+    }
+
+    /** 신청자이면 본인 신청인지 확인한다. 심사자와 관리자는 모든 신청에 접근한다. */
+    private void checkOwner(LoginUser user, ApplicationDetail detail) {
+        if ("APPLICANT".equals(user.role()) && !user.userId().equals(detail.getApplicantId())) {
+            throw new BusinessException(ErrorCode.FORBIDDEN);
+        }
     }
 
     private List<ApplicationSummary> withLabels(List<ApplicationSummary> list) {

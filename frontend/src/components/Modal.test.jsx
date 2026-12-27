@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Modal from '@/components/Modal';
 
-// 모달 접근성·동작 테스트(13·14장).
+// 모달 접근성, 동작 테스트
 describe('Modal', () => {
   it('열렸을 때 dialog 역할과 제목을 노출한다', () => {
     render(<Modal open title="반려 사유" onClose={() => {}}>내용</Modal>);

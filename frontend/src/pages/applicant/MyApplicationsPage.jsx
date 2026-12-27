@@ -3,7 +3,7 @@ import { useMyApplications } from '@/hooks/useApplications';
 import StatusBadge from '@/components/StatusBadge';
 import { formatMoney, formatDate } from '@/lib/format';
 
-// 내 신청 내역(7장). TanStack Query로 조회하고, 신청 제출 후 자동 갱신된다.
+// 내 신청 내역. TanStack Query로 조회하고 신청 제출 후 자동 갱신한다.
 export default function MyApplicationsPage() {
   const { data, isLoading, isError } = useMyApplications();
 

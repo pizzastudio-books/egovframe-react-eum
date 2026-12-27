@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '@/api/auth';
+import { queryClient } from '@/lib/queryClient';
 import { useAuthStore } from '@/store/authStore';
 
-// 로그인(8장). 성공 시 토큰·사용자를 스토어에 저장하고 역할별 첫 화면으로 보낸다.
+// 로그인. 성공하면 토큰과 사용자를 스토어에 저장하고 역할별 첫 화면으로 이동한다.
 const HOME_BY_ROLE = { APPLICANT: '/programs', REVIEWER: '/review', MANAGER: '/review' };
 
 export default function LoginPage() {
@@ -20,6 +21,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const data = await login({ username, password });
+      queryClient.clear(); // 이전 사용자의 조회 결과를 지운다
       setAuth(data.accessToken, { userId: data.userId, name: data.name, role: data.role });
       navigate(HOME_BY_ROLE[data.role] ?? '/', { replace: true });
     } catch (err) {

@@ -18,13 +18,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * 증빙서류 저장·조회(11장). 실제 바이트는 업로드 경로에 저장하고 메타데이터만 DB에 남긴다.
- * 망분리에서는 upload-dir을 NAS·전용 스토리지 경로로 바꾼다.
+ * 증빙서류 저장, 조회. 실제 파일은 업로드 경로에 저장하고 메타데이터만 DB에 등록한다.
+ * 망분리에서는 upload-dir을 NAS, 전용 스토리지 경로로 바꾼다.
  */
 @Service
 public class FileService {
 
-    /** 허용 확장자(증빙서류). 그 밖은 거른다. */
+    /** 허용 확장자(증빙서류). 그 외 확장자는 거부한다. */
     private static final Set<String> ALLOWED_EXT = Set.of("pdf", "jpg", "jpeg", "png", "hwp", "hwpx");
     private static final long MAX_SIZE = 10L * 1024 * 1024; // 10MB
 
@@ -33,7 +33,8 @@ public class FileService {
 
     public FileService(FileMapper fileMapper, @Value("${eum.file.upload-dir}") String uploadDir) {
         this.fileMapper = fileMapper;
-        this.uploadDir = Paths.get(uploadDir);
+        // 상대 경로를 그대로 쓰면 transferTo가 톰캣 임시 디렉터리를 기준으로 저장하므로 절대 경로로 바꾼다.
+        this.uploadDir = Paths.get(uploadDir).toAbsolutePath().normalize();
     }
 
     public AttachFile store(Long applicationId, String docType, MultipartFile multipartFile) {

@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 첨부파일(증빙서류) 메타데이터. 실제 바이트는 업로드 경로에 저장하고, 여기엔 정보만 남긴다(11장).
+ * 첨부파일(증빙서류) 메타데이터. 실제 파일은 업로드 경로에 저장한다.
  */
 @Getter
 @Setter

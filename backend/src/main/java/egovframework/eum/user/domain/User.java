@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 사용자. 신청자(APPLICANT)·심사자(REVIEWER)·부서 관리자(MANAGER) 세 역할을 role로 구분한다.
+ * 사용자. 신청자(APPLICANT), 심사자(REVIEWER), 부서 관리자(MANAGER) 세 역할을 role로 구분한다.
  */
 @Getter
 @Setter

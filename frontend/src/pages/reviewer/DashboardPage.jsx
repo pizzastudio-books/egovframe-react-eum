@@ -2,12 +2,13 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import { useStats } from '@/hooks/useApplications';
 import { STATUS_COLORS } from '@/lib/format';
 
-// 심사 현황(9장). 상태별 KPI 카드 + 막대 차트. 심사 처리가 일어나면 invalidate로 자동 갱신된다.
-// 차트는 색만으로 구분하지 않도록 같은 데이터를 표로도 제공한다(13장 접근성).
+// 심사 현황. 상태별 KPI 카드와 막대 차트. 심사를 처리하면 invalidate로 갱신한다.
+// 차트는 색만으로 구분하지 않도록 같은 데이터를 표로도 제공한다.
 export default function DashboardPage() {
-  const { data: stats, isLoading } = useStats();
+  const { data: stats, isLoading, isError } = useStats();
 
   if (isLoading) return <p>불러오는 중…</p>;
+  if (isError) return <p role="alert">심사 현황을 불러오지 못했습니다.</p>;
   const total = stats?.reduce((sum, s) => sum + s.count, 0) ?? 0;
 
   return (
@@ -36,7 +37,7 @@ export default function DashboardPage() {
         </ResponsiveContainer>
       </div>
 
-      {/* 차트와 동일한 데이터의 표 대체(스크린리더·색 인지 어려운 사용자용) */}
+      {/* 차트와 같은 데이터를 표로 제공(스크린 리더, 색각 이상 사용자용) */}
       <table style={{ marginTop: 16, borderCollapse: 'collapse', fontSize: 14 }}>
         <caption className="sr-only">상태별 신청 건수</caption>
         <thead>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-// 접근성 있는 모달(13장 공통 UI 키트). 다음을 지킨다.
+// 접근성 있는 모달. 다음을 지킨다.
 // - role="dialog" + aria-modal로 보조기기에 모달임을 알린다.
 // - 열릴 때 포커스를 모달 안으로 옮기고, Esc로 닫는다.
 // - 제목을 aria-labelledby로 연결한다.

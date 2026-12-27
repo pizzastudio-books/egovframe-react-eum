@@ -1,4 +1,4 @@
-// TypeScript 진화 샘플(16장). 본문 앱은 순수 JS이고, 이 디렉터리는 "타입을 입히면 이렇게 된다"를 보여 준다.
+// TypeScript 전환 샘플. 예제 앱은 순수 JS이고, 이 디렉터리에는 타입을 지정한 코드를 둔다.
 // 백엔드 응답 래퍼(CommonResult/SingleResult/ListResult)를 제네릭 타입으로 옮긴 모습이다.
 
 export interface CommonResult {

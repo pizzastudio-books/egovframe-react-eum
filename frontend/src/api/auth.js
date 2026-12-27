@@ -1,6 +1,6 @@
 import { client } from '@/api/client';
 
-// 인증 API(8장).
+// 인증 API
 export async function login({ username, password }) {
   const body = await client.post('/auth/login', { username, password });
   return body.data; // { accessToken, userId, name, role }

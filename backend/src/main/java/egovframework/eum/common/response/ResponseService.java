@@ -29,7 +29,7 @@ public class ResponseService {
         return result;
     }
 
-    /** 데이터 없는 성공 응답(삭제·상태 전이 등) */
+    /** 데이터 없는 성공 응답(삭제, 상태 전이 등) */
     public CommonResult getSuccessResult() {
         CommonResult result = new CommonResult();
         setSuccess(result);

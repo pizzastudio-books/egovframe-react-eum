@@ -1,7 +1,7 @@
 import { client } from '@/api/client';
 import { useAuthStore } from '@/store/authStore';
 
-// 첨부파일 API(11장).
+// 첨부파일 API
 
 // 증빙서류 업로드(진행률 콜백 지원)
 export async function uploadFile(applicationId, docType, file, onProgress) {

@@ -1,5 +1,5 @@
 -- 이음 시드 데이터. 사용자(비밀번호 암호화)와 대량 신청 더미는 DataInitializer가 추가한다.
--- 여기서는 공통코드·지원사업·대표 신청 몇 건(상태별)을 고정 ID로 적재한다.
+-- 여기서는 공통코드, 지원사업, 대표 신청 몇 건(상태별)을 고정 ID로 적재한다.
 
 -- ===== 공통코드 =====
 -- 사업유형
@@ -43,7 +43,7 @@ INSERT INTO support_program (program_id, program_name, program_type, region_code
 (1, '2026 소상공인 경영안정자금', 'STABLE', '11', 20000000, '2026-05-01', '2026-07-31', 'OPEN', '매출 감소 소상공인 대상 경영안정 융자 지원'),
 (2, '2026 재난·위기 소상공인 지원금', 'DISASTER', NULL, 3000000, '2026-05-15', '2026-06-30', 'OPEN', '재난·위기 피해 소상공인 직접 지원금');
 
--- ===== 대표 신청 (상태별 1건씩, 고정 ID). applicant_id=1·2, assignee_id=3 은 DataInitializer가 만드는 사용자다. =====
+-- ===== 대표 신청 (상태별 1건씩, 고정 ID). applicant_id=1, 2, assignee_id=3 은 DataInitializer가 만드는 사용자다. =====
 INSERT INTO application (application_id, program_id, applicant_id, biz_no, biz_name, owner_name, industry_code, region_code, request_amount, account_no, status, assignee_id, reject_reason, created_at) VALUES
 (1, 1, 1, '123-45-67890', '김밥천국 강남점', '김소상', 'FOOD',  '11680', 15000000, '110-222-333333', 'RECEIVED',             NULL, NULL, '2026-05-20 09:10:00'),
 (2, 1, 1, '123-45-67890', '김밥천국 강남점', '김소상', 'FOOD',  '11680', 18000000, '110-222-333333', 'UNDER_REVIEW',         3,    NULL, '2026-05-19 14:00:00'),
@@ -57,9 +57,13 @@ INSERT INTO application_history (application_id, from_status, to_status, actor_i
 (2, 'RECEIVED', 'UNDER_REVIEW', 3, '서류 검토 시작', '2026-05-19 15:00:00'),
 (3, 'RECEIVED', 'UNDER_REVIEW', 3, '서류 검토 시작', '2026-05-18 13:00:00'),
 (3, 'UNDER_REVIEW', 'SUPPLEMENT_REQUESTED', 3, '임대차계약서 사본이 누락되었습니다. 보완 바랍니다.', '2026-05-18 17:00:00'),
+(4, 'RECEIVED', 'UNDER_REVIEW', 3, '서류 검토 시작', '2026-05-17 11:00:00'),
 (4, 'UNDER_REVIEW', 'APPROVED', 3, '요건 충족 확인', '2026-05-17 14:00:00'),
+(5, 'RECEIVED', 'UNDER_REVIEW', 3, '서류 검토 시작', '2026-05-16 16:40:00'),
 (5, 'UNDER_REVIEW', 'REJECTED', 3, '동일 사업 중복 수급 확인', '2026-05-16 17:00:00'),
-(6, 'APPROVED', 'GRANTED', 3, '교부 완료', '2026-05-12 10:00:00');
+(6, 'RECEIVED', 'UNDER_REVIEW', 3, '서류 검토 시작', '2026-05-11 09:00:00'),
+(6, 'UNDER_REVIEW', 'APPROVED', 3, '요건 충족 확인', '2026-05-11 17:00:00'),
+(6, 'APPROVED', 'GRANTED', 4, '교부 완료', '2026-05-12 10:00:00');
 
 -- ===== 첨부파일(메타만; 실제 바이트는 업로드 시 생성) =====
 INSERT INTO attach_file (application_id, doc_type, orig_name, stored_name, file_size, content_type) VALUES

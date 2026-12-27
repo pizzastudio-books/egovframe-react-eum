@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 신청 상세. 신청자 상세 화면과 심사자 심사 화면이 함께 쓴다(10·12장).
- * 본문 정보 + 심사 이력(타임라인) + 증빙파일 + 현재 가능한 액션을 한 번에 담는다.
+ * 신청 상세. 신청자 상세 화면과 심사자 심사 화면에서 함께 사용한다.
+ * 본문 정보, 심사 이력(타임라인), 증빙파일, 현재 가능한 액션을 함께 반환한다.
  */
 @Getter
 @Setter
@@ -18,6 +18,7 @@ import lombok.Setter;
 public class ApplicationDetail {
 
     private Long applicationId;
+    private Long applicantId;
     private Long programId;
     private String programName;
     private String programType;
@@ -43,7 +44,7 @@ public class ApplicationDetail {
 
     /**
      * 현재 사용자가 지금 이 신청에 적용할 수 있는 액션 이름 목록.
-     * 심사자 화면은 이 목록으로 버튼 활성화를 결정한다(12장 enabled-action).
+     * 화면은 이 목록으로 처리 버튼을 표시한다.
      */
     private List<String> availableActions = List.of();
 }

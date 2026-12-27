@@ -4,7 +4,7 @@ import path from 'node:path';
 
 // 이음 프론트엔드 Vite 설정
 // - @ alias로 src를 가리킨다(공식 simple-react 관례).
-// - dev 서버에서 /api 요청을 백엔드(8080)로 프록시해 로컬 CORS를 우회한다(6장).
+// - dev 서버에서 /api 요청을 백엔드(8080)로 프록시해 로컬 CORS를 우회한다.
 export default defineConfig({
   plugins: [react()],
   resolve: {

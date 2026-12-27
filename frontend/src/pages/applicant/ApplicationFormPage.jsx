@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -8,7 +8,7 @@ import { fetchPrograms } from '@/api/programs';
 import { useCommonCodes } from '@/hooks/useCommonCodes';
 import { useCreateApplication } from '@/hooks/useApplications';
 
-// 지원금 신청 폼(10장). 형식 검증은 Zod로, 한도·중복 같은 업무 검증은 서버가 하고
+// 지원금 신청 폼. 형식은 Zod로 검증하고, 한도와 중복 같은 업무 규칙은 서버에서 검증해
 // 그 오류를 폼 필드에 매핑한다.
 const schema = z.object({
   programId: z.coerce.number({ invalid_type_error: '지원사업을 선택해 주세요.' }).int().positive('지원사업을 선택해 주세요.'),
@@ -33,11 +33,16 @@ export default function ApplicationFormPage() {
   const { data: sigungus } = useCommonCodes('REGION', sido);
 
   const {
-    register, handleSubmit, setError, formState: { errors, isSubmitting },
+    register, handleSubmit, setError, setValue, formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { programId: searchParams.get('programId') ?? '' },
   });
+
+  // 시도를 바꾸면 이전에 선택한 시군구 값을 지운다.
+  useEffect(() => {
+    setValue('regionCode', '');
+  }, [sido, setValue]);
 
   const createMutation = useCreateApplication();
 
@@ -47,7 +52,7 @@ export default function ApplicationFormPage() {
       const { applicationId } = await createMutation.mutateAsync(values);
       navigate(`/applications/${applicationId}`);
     } catch (err) {
-      // 서버 검증 오류(자격 미달·한도 초과·중복 수급)를 폼 필드에 매핑한다.
+      // 지원사업 조회 실패, 한도 초과, 중복 신청 오류를 폼 필드에 매핑한다.
       if (err.fieldErrors?.length) {
         err.fieldErrors.forEach((fe) => setError(fe.field, { type: 'server', message: fe.message }));
       } else {

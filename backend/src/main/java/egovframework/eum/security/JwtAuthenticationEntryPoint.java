@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * 인증되지 않은 요청이 보호 경로에 닿았을 때 401과 함께 일관된 오류 본문을 돌려준다.
- * 프론트 axios 인터셉터는 401을 받아 자동 로그아웃·재로그인 유도에 쓴다(8장).
+ * 프론트 axios 인터셉터는 401을 받으면 로그아웃 처리한다.
  */
 @Component
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {

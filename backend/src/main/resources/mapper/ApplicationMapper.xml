@@ -56,7 +56,7 @@
     </select>
 
     <select id="findDetail" resultType="egovframework.eum.application.dto.ApplicationDetail">
-        SELECT a.application_id, a.program_id, p.program_name, p.program_type,
+        SELECT a.application_id, a.applicant_id, a.program_id, p.program_name, p.program_type,
                a.biz_no, a.biz_name, a.owner_name, a.industry_code, a.region_code,
                a.request_amount, a.account_no, a.status, a.assignee_id, a.reject_reason,
                a.created_at, a.updated_at

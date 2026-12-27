@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 공통코드 조회 API. 프론트는 한 번 받아 캐시하고 폼·필터·배지에서 재사용한다(11장).
+ * 공통코드 조회 API. 프론트는 조회 결과를 캐시해 폼과 필터에서 재사용한다.
  */
 @RestController
 @RequestMapping("/api/v1/common-codes")

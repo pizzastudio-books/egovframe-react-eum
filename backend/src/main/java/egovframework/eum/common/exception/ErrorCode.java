@@ -4,7 +4,7 @@ import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 /**
- * 업무·시스템 오류 코드. 프론트는 code로 분기하고, message를 사용자에게 노출한다.
+ * 업무, 시스템 오류 코드. 프론트는 code로 분기하고, message를 사용자에게 노출한다.
  */
 @Getter
 public enum ErrorCode {

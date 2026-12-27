@@ -14,7 +14,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 
 /**
- * JWT 발급·검증. STATELESS 환경에서 로그인 상태를 토큰에 담아 주고받는다(8장).
+ * JWT 발급, 검증. STATELESS 환경에서 로그인 상태를 토큰으로 전달한다.
  * 서버는 세션을 두지 않고, 매 요청의 토큰으로 사용자를 식별한다.
  */
 @Component
@@ -30,7 +30,7 @@ public class JwtTokenProvider {
         this.accessTokenValiditySeconds = accessTokenValiditySeconds;
     }
 
-    /** 액세스 토큰 발급. subject=username, 클레임에 userId·role·name. */
+    /** 액세스 토큰 발급. subject=username, 클레임에 userId, role, name. */
     public String createAccessToken(Long userId, String username, String role, String name) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + accessTokenValiditySeconds * 1000);

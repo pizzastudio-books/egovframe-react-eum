@@ -19,13 +19,13 @@ public interface ApplicationMapper {
     /** 신청자 본인 신청 목록 */
     List<ApplicationSummary> findMyList(@Param("applicantId") Long applicantId);
 
-    /** 심사자 접수 목록(서버 페이징·정렬·필터) */
+    /** 심사자 접수 목록(서버 페이징, 정렬, 필터) */
     List<ApplicationSummary> search(@Param("c") ApplicationSearchCondition condition);
 
     /** 검색 조건에 맞는 전체 건수(페이징 totalElements) */
     long countSearch(@Param("c") ApplicationSearchCondition condition);
 
-    /** 상세(지원사업명 조인). 이력·파일은 별도 조회해 합친다. */
+    /** 상세(지원사업명 조인). 이력, 파일은 별도 조회해 합친다. */
     ApplicationDetail findDetail(@Param("applicationId") Long applicationId);
 
     /** 상태 전이 반영 */
@@ -43,6 +43,6 @@ public interface ApplicationMapper {
     /** 상태별 건수(KPI). assigneeId가 null이면 전체. */
     List<StatusCount> statsByStatus(@Param("assigneeId") Long assigneeId);
 
-    /** 동일 사업·사업자번호 중복 신청 수(중복 수급 검증) */
+    /** 동일 사업, 사업자번호 중복 신청 수(중복 수급 검증) */
     long countDuplicate(@Param("programId") Long programId, @Param("bizNo") String bizNo);
 }

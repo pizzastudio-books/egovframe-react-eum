@@ -1,4 +1,4 @@
-// 타입을 입힌 신청 API(16장 샘플). 본문 JS의 api/applications.js를 TypeScript로 옮기면 이렇게 된다.
+// 타입을 지정한 신청 API 샘플. api/applications.js를 TypeScript로 옮긴 코드다.
 // 응답 래퍼가 제네릭이라, 호출부에서 data의 모양이 자동으로 추론된다.
 import type { ApplicationSummary, ListResult, SingleResult } from './types';
 

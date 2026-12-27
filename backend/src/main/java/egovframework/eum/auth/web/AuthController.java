@@ -34,7 +34,7 @@ public class AuthController {
         return responseService.getSingleResult(authService.login(request));
     }
 
-    /** 토큰으로 식별된 현재 로그인 사용자. 프론트 새로고침 시 인증 복원에 쓴다. */
+    /** 토큰으로 확인한 현재 로그인 사용자. */
     @GetMapping("/me")
     public SingleResult<LoginUser> me(@AuthenticationPrincipal LoginUser loginUser) {
         return responseService.getSingleResult(loginUser);

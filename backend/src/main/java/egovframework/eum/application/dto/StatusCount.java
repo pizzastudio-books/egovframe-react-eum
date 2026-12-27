@@ -5,8 +5,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 상태별 건수. 심사자 메인의 KPI 카드(금일 접수·심사중·승인·반려·교부)와
- * 접수 추이 차트(9장)가 읽는다.
+ * 상태별 건수. 심사 현황의 KPI 카드와
+ * 상태별 분포 차트에서 사용한다.
  */
 @Getter
 @Setter

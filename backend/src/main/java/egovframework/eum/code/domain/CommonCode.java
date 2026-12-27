@@ -5,8 +5,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 공통코드. 사업유형·신청상태·행정구역·반려사유·업종을 한 테이블로 관리한다.
- * 행정구역은 parentCode로 시도→시군구 계층을 표현한다(11장 의존 셀렉트).
+ * 공통코드. 사업유형, 신청상태, 행정구역, 반려사유, 업종을 한 테이블로 관리한다.
+ * 행정구역은 parentCode로 시도→시군구 계층을 표현한다.
  */
 @Getter
 @Setter

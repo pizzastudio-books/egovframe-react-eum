@@ -3,7 +3,7 @@ package egovframework.eum.common.exception;
 import lombok.Getter;
 
 /**
- * 업무 규칙 위반 예외. 자격 미달·중복 수급·잘못된 상태 전이처럼
+ * 업무 규칙 위반 예외. 자격 미달, 중복 수급, 잘못된 상태 전이처럼
  * "정상 흐름에서 거를 수 있는" 오류에 쓴다. GlobalExceptionHandler가 받아 응답으로 변환한다.
  */
 @Getter

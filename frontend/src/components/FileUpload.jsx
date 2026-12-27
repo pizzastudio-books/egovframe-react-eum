@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { uploadFile } from '@/api/files';
 
-// 증빙서류 업로드(11장). 여러 파일을 차례로 올리며 진행률을 보여 준다.
+// 증빙서류 업로드. 여러 파일을 차례로 전송하며 진행률을 표시한다.
 // 업로드가 끝나면 상세 쿼리를 무효화해 첨부 목록이 자동으로 갱신된다.
 const DOC_TYPES = [
   { code: 'BIZ_LICENSE', name: '사업자등록증' },
@@ -28,10 +28,10 @@ export default function FileUpload({ applicationId }) {
           setProgress({ name: file.name, percent }),
         );
       }
-      await qc.invalidateQueries({ queryKey: ['applications', 'detail', applicationId] });
     } catch (err) {
       setError(err.message ?? '업로드에 실패했습니다.');
     } finally {
+      await qc.invalidateQueries({ queryKey: ['applications', 'detail', applicationId] });
       setProgress(null);
       if (inputRef.current) inputRef.current.value = '';
     }
