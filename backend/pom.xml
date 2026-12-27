@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  이음(eum) 백엔드: 소상공인 지원금 신청, 심사 시스템 REST API
+  이음(eum) 백엔드: 소상공인 지원금 신청 및 심사 시스템 REST API
   ============================================================
   베이스라인: eGovFrame 5.0 경량환경 + Spring Boot 3.5.6 + Java 17 + MyBatis + Spring Security(STATELESS JWT)
   공식 egovframe-template-simple-backend의 구조를 따른다.

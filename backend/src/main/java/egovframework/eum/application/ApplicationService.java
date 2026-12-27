@@ -115,6 +115,7 @@ public class ApplicationService {
         if (current == null) {
             throw new BusinessException(ErrorCode.APPLICATION_NOT_FOUND);
         }
+        checkOwner(actor, current);   // 신청자는 본인 신청만 처리한다
         ApplicationAction action = ApplicationAction.from(req.action())
                 .orElseThrow(() -> new BusinessException(ErrorCode.INVALID_STATUS_TRANSITION));
 
@@ -129,8 +130,7 @@ public class ApplicationService {
                     "'" + action.getLabel() + "'은(는) 권한이 없습니다.");
         }
 
-        // 신청자는 본인 신청만 처리한다. 보완요청과 반려에는 사유가 필요하다.
-        checkOwner(actor, current);
+        // 보완요청과 반려에는 사유가 필요하다.
         if (NEEDS_COMMENT.contains(action) && (req.comment() == null || req.comment().isBlank())) {
             throw new BusinessException(ErrorCode.INVALID_INPUT, "처리 사유를 입력해 주세요.", "comment");
         }

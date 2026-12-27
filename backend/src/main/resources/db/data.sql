@@ -43,7 +43,7 @@ INSERT INTO support_program (program_id, program_name, program_type, region_code
 (1, '2026 소상공인 경영안정자금', 'STABLE', '11', 20000000, '2026-05-01', '2026-07-31', 'OPEN', '매출 감소 소상공인 대상 경영안정 융자 지원'),
 (2, '2026 재난·위기 소상공인 지원금', 'DISASTER', NULL, 3000000, '2026-05-15', '2026-06-30', 'OPEN', '재난·위기 피해 소상공인 직접 지원금');
 
--- ===== 대표 신청 (상태별 1건씩, 고정 ID). applicant_id=1, 2, assignee_id=3 은 DataInitializer가 만드는 사용자다. =====
+-- ===== 대표 신청 (상태별 1건씩, 고정 ID). applicant_id=1, 2, assignee_id=3은 DataInitializer가 만드는 사용자다. =====
 INSERT INTO application (application_id, program_id, applicant_id, biz_no, biz_name, owner_name, industry_code, region_code, request_amount, account_no, status, assignee_id, reject_reason, created_at) VALUES
 (1, 1, 1, '123-45-67890', '김밥천국 강남점', '김소상', 'FOOD',  '11680', 15000000, '110-222-333333', 'RECEIVED',             NULL, NULL, '2026-05-20 09:10:00'),
 (2, 1, 1, '123-45-67890', '김밥천국 강남점', '김소상', 'FOOD',  '11680', 18000000, '110-222-333333', 'UNDER_REVIEW',         3,    NULL, '2026-05-19 14:00:00'),

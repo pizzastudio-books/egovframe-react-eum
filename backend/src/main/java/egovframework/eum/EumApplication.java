@@ -7,8 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * 이음(eum) 백엔드 진입점.
  *
- * 소상공인 지원금 신청, 심사 시스템의 REST API 서버다. React SPA(eum-frontend)가
- * 별도로 떠서 이 서버의 /api/v1/** 를 호출한다. 공식 egovframe-template-simple-backend의
+ * 소상공인 지원금 신청 및 심사 시스템의 REST API 서버다. React SPA(eum-frontend)가
+ * 별도로 떠서 이 서버의 /api/v1/**를 호출한다. 공식 egovframe-template-simple-backend의
  * 분리형 구조를 따른다.
  */
 @SpringBootApplication

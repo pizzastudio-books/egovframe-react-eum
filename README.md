@@ -1,6 +1,6 @@
 # 이음(eum): egovframe-react-eum
 
-『공공 SI 개발자를 위한 Spring + React』(피자스튜디오)의 예제 앱입니다. 소상공인 지원금 신청, 심사 시스템 "이음"을 eGovFrame 5.0 백엔드와 React 프론트엔드로 구현했습니다.
+『공공 SI 개발자를 위한 Spring + React』(피자스튜디오)의 예제 앱입니다. 소상공인 지원금의 신청과 심사를 처리하는 "이음"을 eGovFrame 5.0 백엔드와 React 프론트엔드로 구현했습니다.
 
 - `frontend/`: React 18, Vite 7, react-router-dom 6 (순수 JS/JSX)
 - `frontend/examples-ts/`: TypeScript 전환 샘플
@@ -39,7 +39,10 @@ npm run dev
 ## 검사와 시험
 
 ```bash
-cd frontend
+cd backend
+./mvnw -s eum-settings.xml test
+
+cd ../frontend
 npm run lint
 npm test
 npm run build
@@ -51,7 +54,7 @@ npm run build
 
 - `eum-settings.xml`의 eGovFrame 저장소 주소를 `https://maven.egovframe.go.kr/maven/`으로 수정했습니다. 이전 주소(`/maven2/`)로는 부모 POM을 받을 수 없습니다.
 - 신청자는 본인 신청의 상세 정보와 첨부파일에만 접근하고, 본인 신청만 보완제출할 수 있습니다.
-- 보완요청과 반려 사유를 서버에서도 검증합니다.
+- 보완요청과 반려 사유의 입력 여부와 길이(500자)를 서버에서도 검증합니다.
 - 권한이 없는 요청은 500 대신 403으로, 없는 주소는 404로 응답합니다.
 - 업로드 경로를 절대 경로로 처리하고, 파일당 한도를 10MB로 설정했습니다.
 - springdoc-openapi를 Spring Boot 3.5와 호환되는 버전으로 올렸습니다.

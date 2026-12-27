@@ -4,6 +4,8 @@ build/
 target/
 .DS_Store
 *.log
+/var/
+/backend/var/
 .env
 .env.*
 !.env.example

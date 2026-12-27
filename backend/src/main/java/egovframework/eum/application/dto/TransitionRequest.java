@@ -1,6 +1,7 @@
 package egovframework.eum.application.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 /**
  * 상태 전이 요청. 적용할 액션과 코멘트(반려 사유, 보완요청 내용)를 받는다.
@@ -10,5 +11,5 @@ import jakarta.validation.constraints.NotBlank;
  */
 public record TransitionRequest(
         @NotBlank(message = "처리할 작업을 지정해 주세요.") String action,
-        String comment) {
+        @Size(max = 500, message = "처리 사유는 500자 이내로 입력해 주세요.") String comment) {
 }
